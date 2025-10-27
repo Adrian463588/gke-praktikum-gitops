@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-nginx
+spec:
+  type: LoadBalancer # Otomatis buat IP Eksternal di GCP
+  selector:
+    app: simple-nginx 
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-httpd
+spec:
+  type: LoadBalancer # Otomatis buat IP Eksternal di GCP
+  selector:
+    app: simple-httpd
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

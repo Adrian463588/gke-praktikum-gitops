@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-nginx
+  labels:
+    app: simple-nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simple-nginx
+  template:
+    metadata:
+      labels:
+        app: simple-nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: nginx-index-volume
+          mountPath: /usr/share/nginx/html/index.html # Path file target
+          subPath: index.html        # Key dari ConfigMap
+      volumes:
+      - name: nginx-index-volume
+        configMap:
+          name: nginx-index-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-httpd
+  labels:
+    app: simple-httpd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simple-httpd
+  template:
+    metadata:
+      labels:
+        app: simple-httpd
+    spec:
+      containers:
+      - name: httpd
+        image: httpd:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: httpd-index-volume
+          mountPath: /usr/local/apache2/htdocs/index.html # Path file target
+          subPath: index.html         # Key dari ConfigMap
+      volumes:
+      - name: httpd-index-volume
+        configMap:
+          name: httpd-index-config
